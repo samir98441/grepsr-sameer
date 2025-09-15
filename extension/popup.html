@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grepsr Data Extractor</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Data Extractor</h1>
+            <p>Extract data using natural language</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="input-section">
+                <textarea 
+                    id="instruction" 
+                    placeholder="e.g., Give me the title, rating, and price from this website"
+                    rows="3"
+                ></textarea>
+                <button id="sendBtn" class="send-btn">
+                    <span class="btn-text">Extract Data</span>
+                    <span class="loading" style="display: none;">Processing...</span>
+                </button>
+            </div>
+            
+            <div id="results" class="results-section" style="display: none;">
+                <h3>Extracted Data</h3>
+                <div id="extractedData"></div>
+                <div id="confidence" class="confidence-section"></div>
+            </div>
+            
+            <div id="error" class="error-section" style="display: none;">
+                <h3>Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

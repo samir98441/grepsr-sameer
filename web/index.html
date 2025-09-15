@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grepsr Data Extraction Records</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Grepsr Data Extraction Records</h1>
+            <p>Browse and search your extraction history</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-controls">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search by URL, instruction, or extracted data..."
+                    class="search-input"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+                <button id="clearBtn" class="clear-btn">Clear</button>
+            </div>
+            <div class="filters">
+                <select id="sortBy" class="filter-select">
+                    <option value="created_at">Sort by Date</option>
+                    <option value="url">Sort by URL</option>
+                    <option value="confidence">Sort by Confidence</option>
+                </select>
+                <select id="sortOrder" class="filter-select">
+                    <option value="desc">Descending</option>
+                    <option value="asc">Ascending</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3 id="totalRecords">0</h3>
+                <p>Total Records</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="avgConfidence">0%</h3>
+                <p>Avg Confidence</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="uniqueUrls">0</h3>
+                <p>Unique URLs</p>
+            </div>
+        </div>
+
+        <div class="records-section">
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading records...</p>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;">
+                <h3>Error</h3>
+                <p id="errorText"></p>
+                <button id="retryBtn" class="retry-btn">Retry</button>
+            </div>
+
+            <div id="recordsList" class="records-list"></div>
+
+            <div class="pagination">
+                <button id="prevBtn" class="page-btn" disabled>Previous</button>
+                <span id="pageInfo" class="page-info">Page 1 of 1</span>
+                <button id="nextBtn" class="page-btn" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Detail Modal -->
+    <div id="recordModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Extraction Details</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="recordDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
